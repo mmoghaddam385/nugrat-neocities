@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <div class="main-container">
+    <aside class="sidebar">
+      {{ partial "nav.html" . }}
+    </aside>
+
+    <main class="content">
+      {{ .Content }}
+    </main>
+  </div>
+{{ end }}

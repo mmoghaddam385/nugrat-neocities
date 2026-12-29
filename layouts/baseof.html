@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" charset="utf-8">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nugrat Visuals</title>
+    
+    <link href="{{ "css/style.css" | relURL }}" rel="stylesheet" type="text/css" media="all">
+    
+    <link rel="icon" sizes="64x64" href="{{ "favicon.ico" | relURL }}">
+
+    <!-- Google Font stuff -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Coda:wght@400;800&display=swap" rel="stylesheet">
+  </head>
+<body>
+
+    <div>
+    {{ partial "javascript-canvas.html" (dict "id" "hero-canvas" "script" "js/mosaic.js" "class" "fullpage-canvas") }}
+    <script>
+      (() => {
+        const canvas = document.getElementById("hero-canvas")
+        const ctx = canvas.getContext("2d")
+
+        // Draw light gray with 0.4 alpha over the whole background canvas to "fade it out" a little
+        // and reduce visual noise
+        ctx.fillStyle = 'rgba(211, 211, 211, 0.4)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      })();
+    </script>
+    </div>
+	
+    {{ block "main" . }}
+	{{ end }}
+</body>
+</html>

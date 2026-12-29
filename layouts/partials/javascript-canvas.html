@@ -1,0 +1,10 @@
+{{- $id := .id | default "poc-canvas" -}}
+
+<canvas 
+  id="{{ $id }}" 
+  data-rect-canvas
+  class="{{ .class }}">
+</canvas>
+
+{{- $js := resources.Get (.script) | resources.Fingerprint -}}
+<script src="{{ $js.RelPermalink }}" data-target="{{ $id }}"></script>

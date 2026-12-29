@@ -1,0 +1,6 @@
+{{- $opts := dict
+  "id" (.Get "id" | default (printf "poc-canvas-%d" .Ordinal))
+  "script" (.Get "script")
+  "class" (.Get "class")
+-}}
+{{- partial "javascript-canvas.html" $opts -}}
