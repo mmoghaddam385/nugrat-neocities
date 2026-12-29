@@ -1,8 +1,3 @@
-# 0 - install hugo
-# 1 - install neocities gem
-# 2 - hugo build site
-# 3 - neocities upload
-
 name: deploy
 
 on:
@@ -43,4 +38,4 @@ jobs:
         env:
           NEOCITIES_API_KEY: ${{ secrets.NEOCITIES_API_KEY }}
         run: |
-          neocities push --dry-run --prune ./public/
+          neocities push --prune ./public/
